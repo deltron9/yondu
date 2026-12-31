@@ -1,0 +1,103 @@
+<main class="gate-wrapper">
+  <div class="gate-card">
+    <div id="cabecera-logo-captcha">
+      <img id="logo-captcha" src="assets/logo.webp" alt="Logo de Yondu!" />
+      <div id="container-titulos-captcha">
+        <h1><span id="nombre-principal">Yondu!</span></h1>
+        <h2><span id="subtitle">Peliculas online gratis</span></h2>
+      </div>
+    </div>
+    <p id="descripcion-captcha">
+      Completá la verificación de seguridad para ingresar.
+    </p>
+
+    <form (ngSubmit)="verificarYEntrar()" class="gate-form">
+      <input
+        type="text"
+        name="website"
+        [(ngModel)]="honeypot"
+        tabindex="-1"
+        autocomplete="off"
+        style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;"
+      />
+
+      <div class="captcha-box">
+        @if (captchaImage()) {
+          <img
+            [src]="captchaImage()"
+            alt="Código de verificación"
+            class="captcha-img"
+            draggable="false"
+          />
+        } @else {
+          <span class="captcha-loading">Cargando...</span>
+        }
+
+        <button
+          type="button"
+          class="btn-refresh"
+          (click)="generarCaptcha()"
+          title="Cambiar código"
+        >
+          ↻
+        </button>
+      </div>
+
+      <input
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]{5}"
+        maxlength="5"
+        title="Ingresá los 5 dígitos de la imagen"
+        name="captcha"
+        [(ngModel)]="userInput"
+        placeholder="Escribí los 5 dígitos"
+        class="gate-input"
+        autocomplete="off"
+        required
+      />
+      <div class="terms-check">
+        <label class="neon-checkbox">
+          <input type="checkbox" name="terms" [(ngModel)]="acceptedTerms" />
+          <div class="neon-checkbox__frame">
+            <div class="neon-checkbox__box">
+              <div class="neon-checkbox__check-container">
+                <svg viewBox="0 0 24 24" class="neon-checkbox__check">
+                  <path d="M3,12.5l7,7L21,5"></path>
+                </svg>
+              </div>
+              <div class="neon-checkbox__glow"></div>
+              <div class="neon-checkbox__borders">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="neon-checkbox__effects">
+              <div class="neon-checkbox__particles">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="neon-checkbox__rings">
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+              </div>
+              <div class="neon-checkbox__sparks">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </label>
+        <span id="texto-terycon">He leído y acepto los <a routerLink="/terminos-y-condiciones" target="_blank"> Términos y Condiciones</a></span>
+      </div>
+
+      @if (errorMsg()) {
+        <p class="error-msg">{{ errorMsg() }}</p>
+      }
+
+      <button type="submit" class="btn-enter" [disabled]="cargando()">
+        {{ cargando() ? 'Verificando...' : 'Ingresar' }}
+      </button>
+    </form>
+  </div>
+</main>
