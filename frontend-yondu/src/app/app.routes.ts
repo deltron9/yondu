@@ -15,4 +15,8 @@ export const routes: Routes = [
   { path: '**',
     redirectTo: 'no-encontrada' 
   },
+  {
+    path: 'no-encontrada',
+    component: NoEncontrada
+  }
 ];
